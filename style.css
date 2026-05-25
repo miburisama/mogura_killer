@@ -1,0 +1,253 @@
+:root {
+  --bg: #0f1b1f;
+  --panel: #1a2b30;
+  --panel-soft: #233b41;
+  --line: #39565d;
+  --text: #edf6f2;
+  --muted: #a4c0b7;
+  --accent: #ffd166;
+  --danger: #ef476f;
+  --safe: #06d6a0;
+  --shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Hiragino Sans", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(255, 209, 102, 0.14), transparent 28%),
+    linear-gradient(180deg, #13262c 0%, #091114 100%);
+  color: var(--text);
+}
+
+.game-shell {
+  width: min(1240px, calc(100% - 32px));
+  margin: 24px auto;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+}
+
+.panel,
+.canvas-panel {
+  background: rgba(26, 43, 48, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.panel {
+  padding: 24px;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.05;
+}
+
+.lead {
+  margin: 0 0 20px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+button {
+  flex: 1;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #102126;
+  background: linear-gradient(135deg, var(--accent), #ffe39b);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(255, 209, 102, 0.22);
+}
+
+#restartButton {
+  background: linear-gradient(135deg, #8ecae6, #d8f3ff);
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.score-card {
+  background: var(--panel-soft);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.score-card strong {
+  font-size: 1.2rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.info-grid h2,
+.inventory h2,
+.item-guide h2 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.info-grid ul,
+.inventory ul,
+.item-guide ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.inventory,
+.item-guide {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.item-guide b {
+  color: var(--text);
+}
+
+.message {
+  margin: 18px 0 0;
+  min-height: 52px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  line-height: 1.6;
+}
+
+.canvas-panel {
+  padding: 18px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0b1215;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.swatch.floor {
+  background: #6b8b74;
+}
+
+.swatch.wall {
+  background: #5e3b2c;
+}
+
+.swatch.door {
+  background: #e9c46a;
+}
+
+.swatch.item {
+  background: #f94144;
+}
+
+.swatch.guard {
+  background: #457b9d;
+}
+
+@media (max-width: 1024px) {
+  .game-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .scoreboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .game-shell {
+    width: min(100% - 20px, 1000px);
+    margin: 10px auto 18px;
+    gap: 14px;
+  }
+
+  .panel,
+  .canvas-panel {
+    border-radius: 18px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .legend {
+    gap: 10px;
+    font-size: 0.86rem;
+  }
+}

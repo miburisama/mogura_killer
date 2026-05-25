@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>モグラ潜入ゲーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="panel">
+      <p class="eyebrow">HTML + CSS + JavaScript</p>
+      <h1>モグラ潜入ゲーム</h1>
+      <p class="lead">
+        家の中にあるお宝を集めて、警備員に見つからず外へ脱出しよう。
+      </p>
+
+      <div class="controls">
+        <button id="startButton" type="button">スタート</button>
+        <button id="restartButton" type="button">リスタート</button>
+      </div>
+
+      <div class="scoreboard">
+        <div class="score-card">
+          <span class="label">状態</span>
+          <strong id="statusText">待機中</strong>
+        </div>
+        <div class="score-card">
+          <span class="label">最高スコア</span>
+          <strong id="bestScore">0</strong>
+        </div>
+        <div class="score-card">
+          <span class="label">現在スコア</span>
+          <strong id="currentScore">0</strong>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div>
+          <h2>操作方法</h2>
+          <ul>
+            <li>← → / A D : 向きを変える</li>
+            <li>↑ ↓ / W S : 前進 / 後退</li>
+            <li>Space : ドアの開閉、アイテム取得、脱出</li>
+          </ul>
+        </div>
+        <div>
+          <h2>ミッション</h2>
+          <ul id="missionList">
+            <li>スタートボタンでゲーム開始</li>
+            <li>家に入り、重要アイテムを回収</li>
+            <li>すべて集めたら家の外へ脱出</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="inventory">
+        <h2>持ち物</h2>
+        <ul id="inventoryList">
+          <li>まだ何も持っていません</li>
+        </ul>
+      </div>
+
+      <div class="item-guide">
+        <h2>アイテム</h2>
+        <ul>
+          <li><b>金のカギ</b> 鍵付きドアを開ける</li>
+          <li><b>しのびマント</b> 12秒だけ敵の視野を狭くする</li>
+          <li><b>懐中時計</b> 10秒だけ敵を遅くし、スコアも増やす</li>
+          <li><b>お宝</b> 3個集めて外へ出るとクリア</li>
+        </ul>
+      </div>
+
+      <p id="messageText" class="message">
+        準備ができたらスタートを押してください。
+      </p>
+    </section>
+
+    <section class="canvas-panel">
+      <canvas id="gameCanvas" width="768" height="576" aria-label="ゲーム画面"></canvas>
+      <div class="legend">
+        <span><i class="swatch floor"></i>床</span>
+        <span><i class="swatch wall"></i>壁 / 家具</span>
+        <span><i class="swatch door"></i>ドア</span>
+        <span><i class="swatch item"></i>アイテム</span>
+        <span><i class="swatch guard"></i>警備員</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
